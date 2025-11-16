@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, viewport-fit=cover"
+  />
+  <title>Meme Generator — SUPINFO Project</title>
+
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./style.css" />
+
+  <!-- Fabric.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/fabric@5.3.0/dist/fabric.min.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="container">
+      <h1 class="title">Meme Generator — SUPINFO Project</h1>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <div class="container layout">
+      <section class="workbench card">
+        <div class="canvas-wrap">
+          <canvas id="meme-canvas" width="800" height="600" aria-label="Zone de création du mème"></canvas>
+        </div>
+
+        <div class="toolbar">
+          <label class="btn btn-outline" for="imageInput">Importer une image</label>
+          <input type="file" id="imageInput" accept="image/*" hidden>
+
+          <button id="addTopTextBtn" class="btn">Ajouter texte haut</button>
+          <button id="addBottomTextBtn" class="btn">Ajouter texte bas</button>
+
+          <button id="downloadBtn" class="btn btn-primary">Télécharger le mème</button>
+        </div>
+
+        <section class="filters" aria-label="Filtres">
+          <h3>Filtres</h3>
+          <div class="controls">
+            <div class="control">
+              <label for="brightnessRange">Luminosité</label>
+              <input id="brightnessRange" type="range" min="-1" max="1" step="0.1" value="0">
+              <output id="brightnessValue">0</output>
+            </div>
+
+            <div class="control">
+              <label for="contrastRange">Contraste</label>
+              <input id="contrastRange" type="range" min="-1" max="1" step="0.1" value="0">
+              <output id="contrastValue">0</output>
+            </div>
+
+            <div class="control">
+              <label for="saturationRange">Saturation</label>
+              <input id="saturationRange" type="range" min="-1" max="1" step="0.1" value="0">
+              <output id="saturationValue">0</output>
+            </div>
+
+            <div class="control">
+              <label for="rotationRange">Rotation (°)</label>
+              <input id="rotationRange" type="range" min="0" max="360" step="1" value="0">
+              <output id="rotationValue">0°</output>
+            </div>
+
+            <div class="control control-actions">
+              <button id="resetBtn" class="btn btn-outline">Reset Image</button>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <aside class="gallery card">
+        <div class="gallery-header">
+          <h2>🖼️ Galerie Cloud</h2>
+          <p class="muted">Mèmes stockés sur Firebase</p>
+        </div>
+        <div id="memeGallery" class="gallery-grid" aria-live="polite"></div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container">
+      <p>Projet réalisé par <strong>Ameth Toure</strong></p>
+    </div>
+  </footer>
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+  <!-- Script principal -->
+  <script src="./script.js" defer></script>
+</body>
+</html>
+
+
